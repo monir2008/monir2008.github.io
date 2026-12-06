@@ -491,6 +491,214 @@
     .work:hover .visit svg { transform: translate(-4px, -4px); }
 
     /* =========================
+       5.5) الباقات والأسعار
+    ========================== */
+    .pricing {
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing::before {
+      content: "";
+      position: absolute;
+      top: -190px;
+      right: -170px;
+      width: 470px;
+      height: 470px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 197, 0.16), transparent 65%);
+      pointer-events: none;
+    }
+    .pricing .container { position: relative; z-index: 2; }
+    #packages { scroll-margin-top: 96px; }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 54px;
+      align-items: stretch;
+    }
+    .plan {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 34px 28px 30px;
+      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 46px rgba(8, 26, 51, 0.06);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .plan:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: rgba(30, 111, 217, 0.35);
+    }
+    .plan h3 { margin: 0 0 8px; font-size: 21px; font-weight: 900; color: var(--navy); }
+    .plan-sub { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; min-height: 48px; }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 20px 0 0;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .plan-price .amount {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-price .cur { font-size: 15px; font-weight: 800; color: var(--blue); }
+    .plan-price .per { margin-inline-start: auto; font-size: 12px; font-weight: 700; color: var(--muted); }
+
+    .plan-list {
+      list-style: none;
+      margin: 22px 0 26px;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      flex: 1;
+    }
+    .plan-list li { display: flex; gap: 10px; font-size: 14px; line-height: 1.7; color: var(--text); }
+    .plan-list svg {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 5px;
+      stroke: var(--teal);
+      fill: none;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .plan-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 18px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+    }
+    .plan-cta svg { width: 18px; height: 18px; fill: currentColor; }
+    .plan-cta:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .plan.popular {
+      color: #fff;
+      background:
+        radial-gradient(520px 300px at 88% -12%, rgba(34, 211, 197, 0.24), transparent 62%),
+        linear-gradient(165deg, var(--navy-2), var(--navy));
+      border-color: transparent;
+      box-shadow: 0 30px 70px rgba(8, 26, 51, 0.28);
+      transform: translateY(-10px);
+    }
+    .plan.popular:hover { transform: translateY(-16px); box-shadow: 0 34px 80px rgba(8, 26, 51, 0.34); }
+    .plan.popular h3 { color: #fff; }
+    .plan.popular .plan-sub { color: rgba(255, 255, 255, 0.72); }
+    .plan.popular .plan-price { border-bottom-color: var(--dark-line); }
+    .plan.popular .plan-price .amount { color: #fff; }
+    .plan.popular .plan-price .cur { color: var(--teal); }
+    .plan.popular .plan-price .per { color: rgba(255, 255, 255, 0.6); }
+    .plan.popular .plan-list li { color: rgba(255, 255, 255, 0.9); }
+    .plan.popular .plan-cta {
+      color: #fff;
+      background: var(--grad);
+      border-color: transparent;
+      box-shadow: 0 14px 32px rgba(34, 211, 197, 0.3);
+    }
+    .plan.popular .plan-cta:hover { background: var(--grad); transform: translateY(-3px); box-shadow: 0 18px 40px rgba(34, 211, 197, 0.42); }
+
+    .plan-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .3px;
+      white-space: nowrap;
+      color: var(--navy);
+      background: linear-gradient(120deg, #22d3c5, #8ef2e7);
+      box-shadow: 0 10px 24px rgba(34, 211, 197, 0.4);
+    }
+
+    .care {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 34px;
+      align-items: center;
+      margin-top: 32px;
+      padding: 34px 36px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .care-tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .6px;
+      color: var(--blue);
+      background: rgba(30, 111, 217, 0.1);
+      border: 1px solid rgba(30, 111, 217, 0.22);
+    }
+    .care h3 { margin: 0 0 8px; font-size: 20px; font-weight: 900; color: var(--navy); }
+    .care p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.75; }
+    .care-options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .care-opt { padding: 20px 18px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+    .care-opt .row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; }
+    .care-opt b { font-size: 27px; font-weight: 900; line-height: 1.1; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .care-opt .unit { font-size: 12.5px; font-weight: 800; color: var(--blue); }
+    .care-opt p { font-size: 13px; line-height: 1.65; }
+
+    .pricing-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 22px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pricing-note svg { flex: none; width: 16px; height: 16px; margin-top: 4px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; }
+
+    @media (max-width: 1024px) {
+      .plans-grid { grid-template-columns: 1fr; max-width: 540px; margin-inline: auto; gap: 34px; margin-top: 44px; }
+      .plan.popular { transform: none; }
+      .plan.popular:hover { transform: translateY(-6px); }
+      .care { grid-template-columns: 1fr; gap: 24px; padding: 28px 24px; }
+    }
+    @media (max-width: 760px) {
+      .plan { padding: 30px 22px 26px; }
+      .plan-price .amount { font-size: 34px; }
+      .plan-sub { min-height: 0; }
+      .care { padding: 26px 20px; }
+      .care-options { grid-template-columns: 1fr; }
+      .care h3 { font-size: 18px; }
+    }
+
+    /* =========================
        6) لماذا نحن
     ========================== */
     .why-grid {
@@ -954,11 +1162,114 @@
       </div>
     </section>
 
+    <!-- ======= الباقات والأسعار ======= -->
+    <section class="section pricing" id="packages">
+      <div class="container">
+        <div class="pricing-head">
+          <span class="eyebrow">03 — الباقات والأسعار</span>
+          <h2 class="section-title">باقات واضحة، وسعر معلن من الأول.</h2>
+          <p class="section-lead">اختار الباقة اللي على قد مشروعك. كل باقة بتتسلّم بموقع سريع، متجاوب مع الموبايل، ومهيّأ للبحث — وبتشوف السعر قبل ما تكلّمني.</p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan">
+            <h3>الباقة الأساسية</h3>
+            <p class="plan-sub">للمشروعات الصغيرة اللي محتاجة موقع واضح وسريع بأقل تكلفة.</p>
+            <div class="plan-price">
+              <span class="amount">7,000</span>
+              <span class="cur">جنيه</span>
+              <span class="per">مرة واحدة</span>
+            </div>
+            <ul class="plan-list">
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>موقع تعريفي 4-5 صفحات بقالب جاهز</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>متجاوب بالكامل مع الموبايل</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>ربط واتساب وخريطة والسوشيال</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>إعداد سيو أساسي: عناوين وأوصاف وربط Search Console</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>ضغط صور وسرعة تحميل</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تدريب نص ساعة</li>
+            </ul>
+            <a class="plan-cta" href="https://wa.me/201023501848?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20%287%2C000%20%D8%AC%D9%86%D9%8A%D9%87%29%20%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A." target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.4.4-.2.8.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.4Z"/></svg>
+              اطلب الباقة الأساسية
+            </a>
+          </article>
+
+          <article class="plan popular">
+            <span class="plan-badge">الأكثر طلبًا</span>
+            <h3>الباقة الاحترافية</h3>
+            <p class="plan-sub">الأنسب لأغلب الأنشطة: تصميم على ذوقك وأساس سيو يقدر ينمو معاك.</p>
+            <div class="plan-price">
+              <span class="amount">12,000</span>
+              <span class="cur">جنيه</span>
+              <span class="per">مرة واحدة</span>
+            </div>
+            <ul class="plan-list">
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>7-8 صفحات بتصميم مخصص</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>صفحات خدمة وصفحة مدونة</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>سيو أعمق: بيانات منظمة وروابط داخلية</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>سرعة أعلى</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>3 شهور صيانة مجانية</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تدريب ساعة وفيديو شرح</li>
+            </ul>
+            <a class="plan-cta" href="https://wa.me/201023501848?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%20%2812%2C000%20%D8%AC%D9%86%D9%8A%D9%87%29." target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.4.4-.2.8.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.4Z"/></svg>
+              اطلب الباقة الاحترافية
+            </a>
+          </article>
+
+          <article class="plan">
+            <h3>باقة المتجر</h3>
+            <p class="plan-sub">لمتاجر البيع أونلاين اللي محتاجة تشتغل وتستقبل أوردرات من أول أسبوع.</p>
+            <div class="plan-price">
+              <span class="amount">20,000</span>
+              <span class="cur">جنيه</span>
+              <span class="per">مرة واحدة</span>
+            </div>
+            <ul class="plan-list">
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>متجر ووكومرس حتى 50 منتج</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>بوابة دفع وإعداد الشحن</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>بكسل ميتا وتتبع التحويلات</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>رفع 20 منتج أولي</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>3 شهور صيانة</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تدريب ساعتين</li>
+            </ul>
+            <a class="plan-cta" href="https://wa.me/201023501848?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%2820%2C000%20%D8%AC%D9%86%D9%8A%D9%87%29." target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.4.4-.2.8.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.4Z"/></svg>
+              اطلب باقة المتجر
+            </a>
+          </article>
+        </div>
+
+        <div class="care">
+          <div>
+            <span class="care-tag">إضافة اختيارية</span>
+            <h3>الرعاية الشهرية</h3>
+            <p>بعد التسليم الموقع محتاج حد يتابعه: تحديثات ووردبريس، نسخ احتياطي، مراقبة أمان، وتقرير شهري يوضّح اللي حصل. تتضاف على أي باقة فوق.</p>
+          </div>
+          <div class="care-options">
+            <div class="care-opt">
+              <div class="row"><b>1,500</b><span class="unit">جنيه شهريًا</span></div>
+              <p>تحديثات ونسخ احتياطي ومراقبة أمان وتقرير شهري.</p>
+            </div>
+            <div class="care-opt">
+              <div class="row"><b>2,500</b><span class="unit">جنيه شهريًا</span></div>
+              <p>كل ده + شغل سيو شهري مستمر على الموقع.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="pricing-note">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+          <span>الأسعار بالجنيه المصري. أي شغل خارج نطاق الباقة يتسعّر ويتوافق عليه قبل التنفيذ، والسعر المعلن بيخص الموقع الواحد.</span>
+        </p>
+      </div>
+    </section>
+
     <!-- ======= لماذا نحن ======= -->
     <section class="section" id="why">
       <div class="container why-grid">
         <div>
-          <span class="eyebrow">03 — لماذا منير ستور</span>
+          <span class="eyebrow">04 — لماذا منير ستور</span>
           <h2 class="section-title">نفهم الكود. ونفهم العميل.</h2>
           <p class="section-lead">نتعامل مع الموقع كنظام متكامل يجمع بين الرسالة الواضحة، وتجربة الاستخدام، والأساس التقني، وخطة النمو في محركات البحث.</p>
 
@@ -1008,7 +1319,7 @@
             <img src="logo.png" alt="شعار منير ستور">
           </div>
           <div>
-            <span class="eyebrow">04 — عنّا</span>
+            <span class="eyebrow">05 — عنّا</span>
             <h2>منير ستور — بقيادة أحمد منير.</h2>
             <p>
               <b>أحمد منير</b>، مصمم ومطور مواقع WordPress ومتخصص SEO وميديا باير. بدأ العمل مع WordPress منذ عام 2007،
@@ -1026,7 +1337,7 @@
     <!-- ======= التواصل ======= -->
     <section class="section contact" id="contact">
       <div class="container">
-        <span class="eyebrow" style="color: var(--teal);">05 — تواصل معنا</span>
+        <span class="eyebrow" style="color: var(--teal);">06 — تواصل معنا</span>
         <h2 class="section-title">لنبنِ شيئًا يحقق نتيجة.</h2>
         <p class="section-lead">أرسل لنا فكرة مشروعك أو رابط موقعك الحالي، وسنبدأ بمناقشة واضحة حول ما يحتاجه فعلًا.</p>
 
